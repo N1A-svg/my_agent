@@ -1,0 +1,12 @@
+langchain
+langchain-deepseek
+langchain-openai
+langchain-tavily
+langgraph
+python-dotenv
+PySide6
+openpyxl
+python-docx
+pypdf
+Pillow
+rapidocr_onnxruntime

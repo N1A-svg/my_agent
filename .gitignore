@@ -1,0 +1,48 @@
+# 虚拟环境与缓存
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# 密钥与运行期数据（绝不提交）
+.env
+.env.*
+!.env.example
+memory.json
+plugins.json
+conversations.json
+*.log
+*.log.1
+
+# 打包产物（体积大，且可重新生成）
+build/build/
+build/dist/
+build/release/
+build/work/
+build/version_info.txt
+*.zip
+DataScope/
+DeepSeekDesktopAssistant/
+
+# 临时与草稿
+.tmp-doc/
+.tmp-ui-preview/
+*.tmp
+
+# 本地文档（不公开）
+local-docs/
+
+# 本地开发/打包/评测工具（不公开）
+build/*
+!build/make_sample_data.py
+eval_questions.py
+market/
+tests/test_make_market_index.py
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
