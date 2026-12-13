@@ -90,6 +90,18 @@ def find_all_matches(text, needle):
 
 
 CHART_PATTERN = re.compile(r"\[图表\]\s*(\S+?\.png)")
+WINDOWS_PATH = re.compile(r"[A-Za-z]:\\[^\s\"'<>|]+")
+
+
+def shorten_paths(text: str) -> str:
+    """把长路径压成 `…\\目录\\文件`，工具行更好读，也不会把本机用户名带进截图。"""
+    def replace(match):
+        parts = [part for part in match.group(0).split("\\") if part]
+        if len(parts) <= 3:
+            return match.group(0)
+        return "…\\" + "\\".join(parts[-2:])
+
+    return WINDOWS_PATH.sub(replace, text or "")
 
 
 def chart_image_paths(text: str) -> list[str]:
@@ -790,9 +802,10 @@ class MainWindow(QMainWindow):
 
     def append_message(self, role, text):
         if role == "tool":
+            shown = html.escape(shorten_paths(text))
             self.chat_area.append(
                 f"<p style=\"color:{COLORS['tool_text']};font-size:11px;"
-                f"margin:2px 0 2px 12px\">{html.escape(text)}</p>"
+                f"margin:2px 0 2px 12px\">{shown}</p>"
             )
             self.append_chart_images(text)
             return

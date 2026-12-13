@@ -55,17 +55,18 @@ def render_markdown(text: str) -> str:
                 index += 1
             index += 1  # 跳过结束围栏
             body = html.escape("\n".join(code))
+            # 语言标签放在 <pre> 外面：放进 <pre> 里会和第一行代码粘在一起（显示成 sqlSELECT…）
             label = (
-                f"<div style='color:{COLORS['code_lang']};font-size:11px'>"
-                f"{html.escape(language)}</div>"
+                f"<p style='color:{COLORS['code_lang']};font-size:11px;"
+                f"margin:8px 0 0 0'>{html.escape(language)}</p>"
                 if language
                 else ""
             )
             blocks.append(
-                f"<pre style=\"background-color:{COLORS['code_bg']};padding:10px;"
+                f"{label}<pre style=\"background-color:{COLORS['code_bg']};padding:10px;"
                 f"border-left:2px solid {COLORS['code_border']};margin:6px 0;"
                 "font-family:Consolas,'Cascadia Mono',monospace\">"
-                f"{label}<code>{body}</code></pre>"
+                f"<code>{body}</code></pre>"
             )
             continue
 

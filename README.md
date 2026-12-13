@@ -3,6 +3,20 @@
 一个面向**数据分析**的 Windows 桌面智能体：用自然语言提问，自动翻译成 SQL 查询底层数据，
 给出结论、表格和图表。界面用 PySide6，智能体用 LangChain/LangGraph，模型可选 DeepSeek 或 OpenAI。
 
+## 界面预览
+
+深色主题：
+
+![深色主题](docs/images/main-dark.png)
+
+浅色主题：
+
+![浅色主题](docs/images/main-light.png)
+
+设置面板（模型、生成参数、联网搜索状态、主题、插件市场）：
+
+![设置面板](docs/images/settings.png)
+
 ## 数据分析（核心功能）
 
 把 CSV / Excel 放进 `data/`（打包版是 exe 同级的 `data/`），直接问就行：
